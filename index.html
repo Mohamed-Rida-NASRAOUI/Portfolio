@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohamed-Rida Nasraoui</title>
+<title>Mohamed-Rida Nasraoui · Étudiant en informatique</title>
+<meta name="description" content="Étudiant en 2e année de Bachelor Informatique à l'ECE Bordeaux. Recherche un stage dès fin mai 2027 puis une alternance : développement, données, systèmes, IA.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohamed-Rida Nasraoui · Étudiant en informatique">
+<meta property="og:description" content="Stage dès fin mai 2027 puis alternance. Projets en C, Java, PHP/MySQL, SQL et IA générative. Premier stage chez Orange Business.">
+<meta property="og:image" content="https://mohamed-rida-nasraoui.github.io/Portfolio/assets/images/photo.jpg">
+<meta property="og:url" content="https://mohamed-rida-nasraoui.github.io/Portfolio/">
 <meta name="claude:search" content="Portfolio bilingue français et anglais d'un étudiant en informatique polyvalent (développement, données, systèmes, IA), mis en page comme une brochure automobile avec fiches techniques. On y lit sa formation et ses expériences en frises, on filtre ses projets par technologie et on ouvre leur fiche technique, puis on le contacte. Typographie large et étirée, blanc et noir avec un rouge course, mode sombre et terminal caché.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -321,17 +327,11 @@ const P=[
  role:["Développeur base de données et authentification.","Database and authentication developer."],
  pts:[["Schéma de la base : tables users, offres et candidatures","Connexion PDO centralisée","Inscription avec mot de passe haché","Connexion et déconnexion par sessions, en-tête commun","Bonus livré : filtres et tri des offres"],["Database schema: users, offers and applications tables","Centralised PDO connection","Sign-up with hashed passwords","Session-based login and logout, shared header","Bonus shipped: offer filters and sorting"]],
  links:[['https://jobboard.great-site.net','Voir le site','Live site']]},
-{id:'ryexplain',repo:'',cat:['ia','web'],year:'2026',ctx:['Hackathon ECE · équipe RY Labs','ECE hackathon · RY Labs team'],title:'RY Explain',
- sum:["Quand un système automatisé refuse un crédit ou bloque une commande, le revendeur ne sait pas pourquoi. RY Explain traduit ces décisions en explications claires.","When an automated system refuses credit or blocks an order, the reseller never learns why. RY Explain turns those decisions into clear explanations."],
- stack:'JavaScript · HTML · CSS · '+L('éthique de l\'IA','AI ethics'),
- role:["Projet d'équipe en 3 heures : problème, prototype et pitch devant un jury d'investisseurs.","A 3-hour team project: problem, prototype and pitch to an investor jury."],
- pts:[["Cadre imposé : télécoms, fabricants et grossistes, éthique de l'IA","Prototype web avec un moteur d'explication en JavaScript","Deck de 14 slides sur le plan Sequoia, pitch de 12 minutes"],["Imposed brief: telecoms, manufacturers and wholesalers, AI ethics","Web prototype with a JavaScript explanation engine","14-slide deck on the Sequoia outline, 12-minute pitch"]],
- links:[]},
-{id:'potago',repo:'',cat:['ia'],year:'2026',ctx:['Cours IA générative · ECE','Generative AI course · ECE'],title:L('Assistant support POTAGO','POTAGO support assistant'),
- sum:["Assistant IA de support client pour une marque de kits de potager livrés à domicile.","An AI customer-support assistant for a home-delivered garden kit brand."],
- stack:'GenAI · Prompt engineering · '+L('base de connaissances','knowledge base'),
- role:["Conception, cadrage et tests de l'assistant.","Designed, scoped and tested the assistant."],
- pts:[["Instructions structurées en cinq blocs","Périmètre explicite : ce que l'assistant fait et refuse","Base documentaire dédiée","Grille de tests pour valider les réponses"],["Instructions structured in five blocks","Explicit scope: what the assistant does and refuses","Dedicated knowledge base","Test grid to validate answers"]],
+{id:'cinema',repo:'sql-cinema',cat:['data'],year:'2026',ctx:['Projet fil rouge en binôme · ECE','Pair project · ECE'],title:L('Base de données d\'un cinéma','Cinema complex database'),
+ sum:["Base MySQL complète pour gérer un complexe de cinéma : salles, places, films, séances, réservations et billets.","A complete MySQL database to run a cinema complex: rooms, seats, films, screenings, bookings and tickets."],
+ stack:'MySQL 8 · SQL · '+L('MCD','data modelling'),
+ role:["Analyse du besoin, modélisation et développement SQL, en binôme.","Requirements analysis, data modelling and SQL development, as a pair."],
+ pts:[["Analyse du besoin et MCD : une place ne peut pas être réservée deux fois pour la même séance","17 tables avec clés étrangères, contraintes UNIQUE et CHECK","32 requêtes : jointures, agrégats, sous-requêtes","Vues métier : taux de remplissage, chiffre d'affaires par film et par genre","Fonctions et procédures stockées de réservation et d'annulation, avec transactions"],["Requirements and data model: a seat can't be booked twice for the same screening","17 tables with foreign keys, UNIQUE and CHECK constraints","32 queries: joins, aggregates, subqueries","Business views: occupancy rate, revenue by film and genre","Stored functions and booking/cancellation procedures with transactions"]],
  links:[]},
 {id:'dico',repo:'dictionnaire-c',cat:['c'],year:'2026',ctx:['Projet de groupe · ECE','Group project · ECE'],title:L('Dictionnaire bilingue en C','Bilingual dictionary in C'),
  sum:["Application console de dictionnaire français ↔ anglais, avec un mini-jeu de traduction.","A French ↔ English dictionary console app, with a translation mini-game."],
@@ -345,11 +345,17 @@ const P=[
  role:["Conception et développement complets.","Full design and development."],
  pts:[["Classe abstraite Compte, sous-classes CompteCourant (découvert autorisé) et CompteEpargne (taux d'intérêt)","Frais sur les retraits, refus si le découvert est dépassé, versement des intérêts","Héritage, polymorphisme, membres static et énumération des types d'opération","Historique daté et extrait de compte formaté, packages app, model et service"],["Abstract Account class, Current (overdraft) and Savings (interest rate) subclasses","Withdrawal fees, refusal beyond overdraft, interest payments","Inheritance, polymorphism, static members and an operation-type enum","Dated history and formatted statement, app, model and service packages"]],
  links:[]},
-{id:'cinema',repo:'sql-cinema',cat:['data'],year:'2026',ctx:['Projet fil rouge en binôme · ECE','Pair project · ECE'],title:L('Base de données d\'un cinéma','Cinema complex database'),
- sum:["Base MySQL complète pour gérer un complexe de cinéma : salles, places, films, séances, réservations et billets.","A complete MySQL database to run a cinema complex: rooms, seats, films, screenings, bookings and tickets."],
- stack:'MySQL 8 · SQL · '+L('MCD','data modelling'),
- role:["Analyse du besoin, modélisation et développement SQL, en binôme.","Requirements analysis, data modelling and SQL development, as a pair."],
- pts:[["Analyse du besoin et MCD : une place ne peut pas être réservée deux fois pour la même séance","17 tables avec clés étrangères, contraintes UNIQUE et CHECK","32 requêtes : jointures, agrégats, sous-requêtes","Vues métier : taux de remplissage, chiffre d'affaires par film et par genre","Fonctions et procédures stockées de réservation et d'annulation, avec transactions"],["Requirements and data model: a seat can't be booked twice for the same screening","17 tables with foreign keys, UNIQUE and CHECK constraints","32 queries: joins, aggregates, subqueries","Business views: occupancy rate, revenue by film and genre","Stored functions and booking/cancellation procedures with transactions"]],
+{id:'ryexplain',repo:'',cat:['ia','web'],year:'2026',ctx:['Hackathon ECE · équipe RY Labs','ECE hackathon · RY Labs team'],title:'RY Explain',
+ sum:["Quand un système automatisé refuse un crédit ou bloque une commande, le revendeur ne sait pas pourquoi. RY Explain traduit ces décisions en explications claires.","When an automated system refuses credit or blocks an order, the reseller never learns why. RY Explain turns those decisions into clear explanations."],
+ stack:'JavaScript · HTML · CSS · '+L('éthique de l\'IA','AI ethics'),
+ role:["Projet d'équipe en 3 heures : problème, prototype et pitch devant un jury d'investisseurs.","A 3-hour team project: problem, prototype and pitch to an investor jury."],
+ pts:[["Cadre imposé : télécoms, fabricants et grossistes, éthique de l'IA","Prototype web avec un moteur d'explication en JavaScript","Deck de 14 slides sur le plan Sequoia, pitch de 12 minutes"],["Imposed brief: telecoms, manufacturers and wholesalers, AI ethics","Web prototype with a JavaScript explanation engine","14-slide deck on the Sequoia outline, 12-minute pitch"]],
+ links:[]},
+{id:'potago',repo:'',cat:['ia'],year:'2026',ctx:['Cours IA générative · ECE','Generative AI course · ECE'],title:L('Assistant support POTAGO','POTAGO support assistant'),
+ sum:["Assistant IA de support client pour une marque de kits de potager livrés à domicile.","An AI customer-support assistant for a home-delivered garden kit brand."],
+ stack:'GenAI · Prompt engineering · '+L('base de connaissances','knowledge base'),
+ role:["Conception, cadrage et tests de l'assistant.","Designed, scoped and tested the assistant."],
+ pts:[["Instructions structurées en cinq blocs","Périmètre explicite : ce que l'assistant fait et refuse","Base documentaire dédiée","Grille de tests pour valider les réponses"],["Instructions structured in five blocks","Explicit scope: what the assistant does and refuses","Dedicated knowledge base","Test grid to validate answers"]],
  links:[]},
 {id:'ecole',repo:'',cat:['java'],year:'2026',ctx:['TP individuel · ECE','Individual lab · ECE'],title:L('Gestion d\'un établissement scolaire','School management system'),
  sum:["Application console Java pour gérer un établissement scolaire, puis débogage complet du projet.","A Java console app to manage a school, followed by a full debugging lab."],
