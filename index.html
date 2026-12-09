@@ -3,193 +3,451 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a0e14">
-<title>Mohamed-Rida Nasraoui – Portfolio</title>
-<meta name="description" content="Étudiant en Bachelor Informatique à l’ECE Bordeaux, intéressé par les systèmes, les réseaux et les infrastructures.">
-<link rel="stylesheet" href="css/style.css">
-<script src="js/script.js" defer></script>
+<title>Mohamed-Rida Nasraoui</title>
+<meta name="claude:search" content="Portfolio bilingue français et anglais d'un étudiant en informatique orienté IA et systèmes, mis en page comme une brochure automobile avec fiches techniques. On y lit sa formation et ses expériences en frises, on filtre ses projets par technologie et on ouvre leur fiche technique, puis on le contacte. Typographie large et étirée, blanc et noir avec un rouge course, mode sombre et terminal caché.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE sûr de lui, précis, sans effets gratuits
+   IDEA la brochure d'un modèle automobile : un nom en très grand, une fiche technique, des modèles (projets) avec leurs spécifications
+   PICTURE le portrait encadré à côté d'une fiche technique chiffrée, sous le nom en lettres étirées
+   COLOUR blanc / nuit #0f0f0f, encre noire, gris acier, un rouge course #d6261c réservé aux repères actifs
+   TYPE Archivo étiré (wdth 125, 800) pour les titres, Archivo normal pour le texte, JetBrains Mono seulement dans le terminal
+   LAYOUT laptop : nom pleine largeur puis trois colonnes photo / présentation / fiche ; téléphone : nom, photo et présentation côte à côte, fiche en dessous */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#0f0f0f,#f1f0ec);--mute:light-dark(#5e5e5a,#a3a29d);--steel:light-dark(#efefec,#1b1b1a);--line:light-dark(#d9d9d4,#2e2e2c);--red:light-dark(#d6261c,#ff4a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(max-width:860px){html{scroll-padding-top:116px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+:root[lang=fr] body [lang=en],:root[lang=en] body [lang=fr]{display:none}
+h1,h2,h3{margin:0;line-height:1.02;letter-spacing:-.01em;font-variation-settings:"wdth" 125;font-weight:800;text-wrap:balance}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(440px circle at var(--mx,80%) var(--my,10%),color-mix(in srgb,var(--red) 9%,transparent),transparent 70%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
-<header class="top" id="top">
-  <a class="brand" href="#accueil"><span>&gt;_</span> m-r.nasraoui</a>
-  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
-  <nav id="nav" aria-label="Navigation principale">
-    <a href="#apropos" data-i18n="nav.about">À propos</a>
-    <a href="#experience" data-i18n="nav.exp">Expérience</a>
-    <a href="#formation" data-i18n="nav.edu">Formation</a>
-    <a href="#projets" data-i18n="nav.proj">Projets</a>
-    <a href="#competences" data-i18n="nav.skills">Compétences</a>
-    <a href="#contact" data-i18n="nav.contact">Contact</a>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .top{display:flex;align-items:center;gap:20px;min-height:60px}
+.logo{font-weight:900;font-variation-settings:"wdth" 125;text-decoration:none;font-size:18px;letter-spacing:.02em}
+.logo b{color:var(--red)}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;font-weight:600;font-size:15px;padding:18px 0;border-bottom:3px solid transparent}
+.links a:hover,.links a.on{border-color:var(--red)}
+.sw{display:flex;gap:6px}
+.sw button{min-width:44px;min-height:40px;padding:0 10px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:700;font-size:14px}
+.sw button:hover{border-color:var(--ink)}
+@media(max-width:860px){.links{display:none}.sw{margin-left:auto}}
+.mnav{display:none;overflow-x:auto;gap:4px;border-top:1px solid var(--line);scrollbar-width:none}
+.mnav a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;white-space:nowrap}
+.mnav a.on{box-shadow:inset 0 -3px var(--red)}
+@media(max-width:860px){.mnav{display:flex}}
+</style>
+<header class="bar">
+  <div class="in top">
+    <a class="logo" href="#top">M<b>R</b>N</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#parcours"><span lang="fr">Parcours</span><span lang="en">Journey</span></a>
+      <a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+      <a href="#skills"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="sw">
+      <button id="langBtn" aria-label="Changer de langue / Switch language">EN</button>
+      <button id="themeBtn" aria-label="Mode clair ou sombre / Light or dark mode"></button>
+    </div>
+  </div>
+  <nav class="mnav in" aria-label="Sections">
+    <a href="#parcours"><span lang="fr">Parcours</span><span lang="en">Journey</span></a>
+    <a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+    <a href="#skills"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+    <a href="#contact">Contact</a>
   </nav>
-  <button class="lang" id="lang" aria-label="Switch language">EN</button>
 </header>
-<main id="main">
-<section id="accueil" class="hero">
-  <div class="hero-text">
-    <p class="prompt"><span>rida@portfolio</span>:~$ <b>whoami</b></p>
-    <h1>Mohamed-Rida <em>Nasraoui</em></h1>
-    <p class="role" data-i18n="hero.role">Étudiant en Bachelor Informatique · Systèmes, réseaux et infrastructures</p>
-    <p class="lead" data-i18n="hero.intro">Étudiant en 2ᵉ année à l’ECE Bordeaux (parcours Développeur en Intelligence Artificielle). Je cherche un stage de 2 mois et demi à partir de fin mai 2027 pour contribuer aux missions d’une équipe informatique.</p>
-    <p class="actions"><a class="btn" href="#projets" data-i18n="hero.cta1">Voir mes projets</a> <a class="btn ghost" href="assets/cv/CV_NASRAOUI_M-R.pdf" download data-i18n="hero.cv">Télécharger mon CV</a></p>
+
+<style>
+.hero{padding-block:clamp(28px,5vw,64px) clamp(32px,5vw,72px)}
+.name{font-size:clamp(36px,9.6vw,138px);line-height:.92;font-weight:900;letter-spacing:-.025em}
+.name span{display:block}
+.name .l2{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.role{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:20px;font-weight:700;font-size:clamp(16px,1.6vw,20px)}
+.role i{width:28px;height:3px;background:var(--red);align-self:center}
+.grid3{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);margin-top:clamp(28px,4vw,52px);align-items:start}
+.av{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 30%;flex:none;align-self:center;filter:grayscale(.15)}
+.pitch p{margin:0 0 14px;font-size:clamp(17px,1.5vw,20px);max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{min-height:46px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.spec{border-top:3px solid var(--ink)}
+.spec h2{font-size:15px;font-variation-settings:"wdth" 100;font-weight:700;padding:10px 0;border-bottom:1px solid var(--line)}
+.spec dl{margin:0}
+.spec dl>div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.spec dt{color:var(--mute)}
+.spec dd{margin:0;font-weight:600}
+.spec .now dd{color:var(--red)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+.nums div{padding:4px 12px 0 0}
+.nums b{display:block;font-size:clamp(32px,3.4vw,46px);font-weight:900;font-variation-settings:"wdth" 125;line-height:1;font-variant-numeric:tabular-nums}
+.nums span{display:block;margin-top:6px;font-size:13px;line-height:1.3;color:var(--mute)}
+.ph{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.name{font-size:11.4vw}.av{width:44px;height:44px}.name .l2{-webkit-text-stroke-width:1px}}
+</style>
+<section class="hero in" id="top">
+  <h1 class="name"><span>Mohamed-Rida</span><span class="l2">Nasraoui</span></h1>
+  <div class="role"><img class="av" src="assets/images/photo.jpg" alt="Mohamed-Rida Nasraoui" width="52" height="52"><span lang="fr">Étudiant en informatique</span><span lang="en">Computer science student</span><i></i><span lang="fr">Intelligence artificielle et systèmes</span><span lang="en">Artificial intelligence and systems</span></div>
+  <div class="grid3">
+    <div class="pitch">
+      <p><span lang="fr">Je suis en 2e année de Bachelor à l'ECE Bordeaux, spécialité intelligence artificielle. Cet été, j'ai fait mon premier stage chez Orange Business, dans une équipe d'ingénieurs système : j'y ai découvert l'exploitation et réalisé mes premières interventions, accompagné par mon tuteur.</span><span lang="en">I'm a second-year Bachelor student at ECE Bordeaux, specialising in artificial intelligence. This summer I did my first internship at Orange Business, in a team of systems engineers: I learned how IT operations work and carried out my first interventions, guided by my tutor.</span></p>
+      <p><span lang="fr">Ce qui m'intéresse : le point où l'IA rencontre l'infrastructure qui la fait tourner.</span><span lang="en">What drives me: the point where AI meets the infrastructure that runs it.</span></p>
+      <div class="cta">
+        <a class="btn p" href="#contact"><span lang="fr">Me contacter</span><span lang="en">Contact me</span></a>
+        <a class="btn" href="assets/cv/CV_NASRAOUI_M-R.pdf" target="_blank" rel="noopener"><span lang="fr">Voir mon CV</span><span lang="en">View my CV</span> ↗</a>
+      </div>
+    </div>
+    <div class="spec">
+      <h2><span lang="fr">Fiche technique</span><span lang="en">Spec sheet</span></h2>
+      <dl>
+        <div><dt><span lang="fr">Formation</span><span lang="en">Education</span></dt><dd><span lang="fr">Bachelor Informatique, IA · 2e année</span><span lang="en">CS Bachelor, AI · year 2</span></dd></div>
+        <div><dt><span lang="fr">Expérience</span><span lang="en">Experience</span></dt><dd><span lang="fr">Stage découverte ingénieur système, Orange Business</span><span lang="en">Discovery internship as a systems engineer, Orange Business</span></dd></div>
+        <div><dt><span lang="fr">Langues</span><span lang="en">Languages</span></dt><dd><span lang="fr">Arabe natif, français courant, anglais intermédiaire</span><span lang="en">Arabic native, French fluent, English intermediate</span></dd></div>
+        <div><dt><span lang="fr">Basé à</span><span lang="en">Based in</span></dt><dd>Bordeaux, France</dd></div>
+        <div><dt><span lang="fr">Hors code</span><span lang="en">Off screen</span></dt><dd><span lang="fr">Natation, automobile</span><span lang="en">Swimming, cars</span></dd></div>
+        <div class="now"><dt><span lang="fr">Disponible</span><span lang="en">Available</span></dt><dd><span lang="fr">Stage dès fin mai 2027, puis alternance</span><span lang="en">Internship from late May 2027, then work-study</span></dd></div>
+      </dl>
+      <div class="nums" id="nums">
+        <div><b data-n="7" id="nP">7</b><span lang="fr">projets</span><span lang="en">projects</span></div>
+        <div><b data-n="3">3</b><span lang="fr">mois en entreprise</span><span lang="en">months in industry</span></div>
+        <div><b data-n="3">3</b><span lang="fr">certifications</span><span lang="en">certificates</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="track"><span>Linux</span><span>Azure</span><span>HAProxy</span><span>Grafana</span><span>ServiceNow</span><span>Python</span><span>C</span><span>Java</span><span>PHP</span><span>MySQL</span><span>Git</span><span>MongoDB</span><span>DNS</span><span>VPN</span></div></div>
-
-<ul class="stats">
-  <li><b data-count="3">3</b><span data-i18n="st1">certifications</span></li>
-  <li><b data-count="3">3</b><span data-i18n="st2">mois de stage</span></li>
-  <li><b data-count="3">3</b><span data-i18n="st3">langues parlées</span></li>
-  <li><b data-count="4">4</b><span data-i18n="st4">projets réalisés</span></li>
-</ul>
-
-<section id="apropos">
-  <span class="num">01</span>
-  <h2 data-i18n="about.h">À <em>propos</em></h2>
-  <div class="two">
+<style>
+.sec{padding-block:clamp(44px,6vw,88px);border-top:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:clamp(22px,3vw,36px)}
+.sh h2{font-size:clamp(30px,4.4vw,56px)}
+.sh p{margin:0;color:var(--mute);max-width:44ch}
+.tls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
+.tls h3{font-size:20px;padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:22px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:12px;width:2px;background:var(--line)}
+.tl>li{position:relative;padding:0 0 28px 32px}
+.tl>li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;background:var(--bg);border:2px solid var(--ink)}
+.tl>li.now::before{background:var(--red);border-color:var(--red)}
+.tl time{display:block;font-weight:700;font-size:14px;color:var(--mute)}
+.tl .now time{color:var(--red)}
+.tl h4{margin:2px 0 0;font-size:19px;line-height:1.25;font-weight:800}
+.tl .org{font-size:15px;color:var(--mute)}
+.tl p{margin:8px 0 0}
+.tl ul{margin:8px 0 0;padding-left:18px}
+.tl ul li{margin-bottom:4px}
+@media(max-width:760px){.tls{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec in" id="parcours">
+  <div class="sh"><h2><span lang="fr">Parcours</span><span lang="en">Journey</span></h2></div>
+  <div class="tls">
     <div>
-      <p data-i18n="about.p1">Je suis en Bachelor Informatique à l’ECE Bordeaux depuis 2025. Mon parcours est orienté intelligence artificielle, mais je m’intéresse surtout au fonctionnement des systèmes, des réseaux et des infrastructures.</p>
-      <p data-i18n="about.p2">Mon stage d’ingénieur système chez Orange Business m’a fait découvrir l’exploitation d’un service critique. Je veux approfondir ces sujets, avec rigueur et en équipe.</p>
+      <h3><span lang="fr">Formation</span><span lang="en">Education</span></h3>
+      <ol class="tl">
+        <li><time>2025 – <span lang="fr">aujourd'hui</span><span lang="en">today</span></time><h4><span lang="fr">Bachelor Informatique, spécialité intelligence artificielle</span><span lang="en">Computer Science Bachelor, artificial intelligence major</span></h4><div class="org">ECE Bordeaux · <span lang="fr">2e année</span><span lang="en">year 2</span></div></li>
+        <li><time>2024 – 2025</time><h4><span lang="fr">Baccalauréat sciences physiques</span><span lang="en">Baccalaureate in physical sciences</span></h4><div class="org">Lycée Phosphate · Khouribga, <span lang="fr">Maroc</span><span lang="en">Morocco</span></div></li>
+      </ol>
     </div>
-    <dl class="kv card">
-      <div><dt>location</dt><dd>Bordeaux, FR</dd></div>
-      <div><dt>school</dt><dd>ECE Bordeaux</dd></div>
-      <div><dt>track</dt><dd data-i18n="kv.track">Développeur en IA</dd></div>
-      <div><dt>langues</dt><dd>FR · EN · AR</dd></div>
-      <div><dt>status</dt><dd class="ok" data-i18n="kv.avail">stage dès fin mai 2027</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section id="experience">
-  <span class="num">02</span>
-  <h2 data-i18n="exp.h">Mon <em>expérience</em></h2>
-  <article class="card tl">
-    <h3 data-i18n="exp.role">Stagiaire ingénieur système · Orange Business</h3>
-    <p class="meta" data-i18n="exp.meta">Pessac · juin – septembre 2026 · hybride</p>
-    <ul>
-      <li data-i18n="exp.b1">Suivi d’activités d’exploitation sur un périmètre de paiement critique</li>
-      <li data-i18n="exp.b2">Participation aux points tickets via OSM et ServiceNow</li>
-      <li data-i18n="exp.b3">Suivi de mises en production (MEP)</li>
-      <li data-i18n="exp.b4">Information du N1 au démarrage et à la fin des opérations</li>
-      <li data-i18n="exp.b5">Recherche de logs et investigations avec Grafana</li>
-      <li data-i18n="exp.b6">Découverte de CAV, Azure, HAProxy, serveurs web et bases de données</li>
-      <li data-i18n="exp.b7">Compréhension de la continuité de service, de la redondance, du rollback et du PCA/PRA</li>
-    </ul>
-  </article>
-</section>
-
-<section id="formation">
-  <span class="num">03</span>
-  <h2 data-i18n="edu.h">Ma <em>formation</em></h2>
-  <div class="steps">
-    <article class="card"><h3 data-i18n="edu.t1">Bachelor Informatique · Développeur en IA</h3><p class="meta" data-i18n="edu.m1">ECE Bordeaux · 2025 – 2028</p></article>
-    <article class="card"><h3 data-i18n="edu.t2">Baccalauréat sciences physiques</h3><p class="meta" data-i18n="edu.m2">Lycée Phosphate, Maroc · 2024 – 2025</p></article>
-  </div>
-  <h3 class="sub" data-i18n="cert.h">Certifications</h3>
-  <div class="grid">
-    <article class="card"><h3>IA &amp; GenAI – Prompt Engineering niv. 1</h3><p class="meta" data-i18n="c1m">Liora · mai 2026</p></article>
-    <article class="card"><h3>No Code – Techaway niv. 1</h3><p class="meta" data-i18n="c2m">Liora · février 2026</p></article>
-    <article class="card"><h3>Tech for All</h3><p class="meta" data-i18n="c3m">Liora · novembre 2025</p></article>
-  </div>
-</section>
-
-<section id="projets">
-  <span class="num">04</span>
-  <h2 data-i18n="proj.h">Mes <em>projets</em></h2>
-  <p class="note" data-i18n="proj.note">Projets réalisés dans le cadre de ma formation. Les liens seront ajoutés une fois les dépôts publiables.</p>
-  <div class="grid">
-    <article class="card">
-      <h3 data-i18n="p3.t">JobBoard – site d’offres d’emploi (PHP / MySQL)</h3>
-      <p data-i18n="p3.d">Projet de groupe : site web dynamique pour publier et consulter des offres d’emploi, avec inscription, espace personnel et candidatures. J’ai réalisé la base de données et l’authentification : tables, connexion PDO, inscription avec mot de passe haché, sessions de connexion et de déconnexion.</p>
-      <p class="tags"><span>PHP</span><span>MySQL</span><span>PDO</span><span>HTML</span><span>CSS</span></p>
-      <p class="links"><a href="http://jobboard.great-site.net" rel="noopener" target="_blank" data-i18n="lnk.demo">Voir le site</a></p>
-    </article>
-    <article class="card">
-      <h3 data-i18n="p4.t">Dictionnaire bilingue (C)</h3>
-      <p data-i18n="p4.d">Application console en C : dictionnaire français / anglais avec affichage, ajout, suppression, recherche de définition et de traduction, sauvegarde dans un fichier texte et mini-jeu de traduction. Gestion de la mémoire dynamique.</p>
-      <p class="tags"><span>C</span><span>malloc / realloc</span><span>Fichiers</span><span>Code::Blocks</span></p>
-    </article>
-    <article class="card">
-      <h3 data-i18n="p1.t">Base de données cinéma (MongoDB)</h3>
-      <p data-i18n="p1.d">Atelier de modélisation et d’interrogation d’une base de films avec MongoDB Compass : collections films, personnes, commentaires et utilisateurs.</p>
-      <p class="tags"><span>MongoDB</span><span>Compass</span></p>
-    </article>
-    <article class="card">
-      <h3 data-i18n="p2.t">Gestion d’un établissement scolaire (Java)</h3>
-      <p data-i18n="p2.d">TP de programmation orientée objet en Java : application console organisée en packages, développée avec IntelliJ.</p>
-      <p class="tags"><span>Java</span><span>POO</span><span>IntelliJ</span></p>
-    </article>
-    <!-- MODÈLE DE PROJET : copie ce bloc, retire les marqueurs de commentaire et remplace les textes (voir README)
-    <article class="card">
-      <h3 data-i18n="p5.t">Titre du projet</h3>
-      <p data-i18n="p5.d">Objectif, ce que tu as réalisé personnellement, résultat.</p>
-      <p class="tags"><span>Technologie 1</span><span>Technologie 2</span></p>
-      <p class="links">
-        <a href="https://github.com/TON-PSEUDO/nom-du-depot" rel="noopener" target="_blank">Code source</a>
-        <a href="https://TON-PSEUDO.github.io/nom-du-depot/" rel="noopener" target="_blank">Démo</a>
-      </p>
-    </article>
-    -->
-  </div>
-</section>
-
-<section id="competences">
-  <span class="num">05</span>
-  <h2 data-i18n="skills.h">Mes <em>compétences</em></h2>
-  <div class="grid skills">
-    <article class="card"><h3 data-i18n="s1">Programmation</h3><p class="tags"><span>C</span><span>Python</span><span>Java</span><span>PHP</span><span>SQL</span><span>HTML</span><span>CSS</span></p><p class="lvl" data-i18n="lvl.i">intermédiaire</p></article>
-    <article class="card"><h3 data-i18n="s2">Systèmes</h3><p class="tags"><span>Linux</span><span>VM</span></p><p class="lvl" data-i18n="lvl.n">notions</p></article>
-    <article class="card"><h3 data-i18n="s3">Réseaux</h3><p class="tags"><span>IP</span><span>DNS</span><span>DHCP</span><span>VPN</span><span>PKI</span></p><p class="lvl" data-i18n="lvl.n">notions</p></article>
-    <article class="card"><h3 data-i18n="s4">Exploitation</h3><p class="tags"><span>OSM</span><span>ServiceNow</span><span>Grafana</span><span>Logs</span></p><p class="lvl" data-i18n="lvl.d">découverte en stage</p></article>
-    <article class="card"><h3 data-i18n="s5">Infrastructure</h3><p class="tags"><span>Azure</span><span>CAV</span><span>HAProxy</span></p><p class="lvl" data-i18n="lvl.d">découverte en stage</p></article>
-    <article class="card"><h3 data-i18n="s6">Outils</h3><p class="tags"><span>Git</span><span>GitHub</span></p><p class="lvl" data-i18n="lvl.i">intermédiaire</p></article>
-  </div>
-  <p class="note" data-i18n="lang.note">Langues : français courant, anglais intermédiaire, arabe natif.</p>
-</section>
-
-<section id="engagement">
-    <span class="num">06</span>
-
-    <h2 data-i18n="engage.h">
-        Mon <em>engagement</em>
-    </h2>
-
-    <div class="engagement-content">
-
-        <h3 data-i18n="engage.role">
-            Bénévole étudiant Linkee
-            <span>nov. 2025 - mai 2026 · 7 mois</span>
-        </h3>
-
-        <p data-i18n="engage.description">
-            Droits civiques et action sociale. Participation active
-            aux actions de lutte contre le gaspillage alimentaire et
-            de soutien aux étudiants avec l’association Linkee.
-            Plus de 36 heures réalisées dans le cadre du programme
-            PACT, puis poursuite volontaire de l’engagement après
-            validation des heures obligatoires.
-
-            Missions : préparation et distribution alimentaire,
-            travail en équipe, organisation logistique et
-            participation aux actions solidaires.
-        </p>
-
+    <div>
+      <h3><span lang="fr">Expériences</span><span lang="en">Experience</span></h3>
+      <ol class="tl">
+        <li class="now"><time><span lang="fr">Mai 2027</span><span lang="en">May 2027</span></time><h4><span lang="fr">Prochaine étape : stage puis alternance</span><span lang="en">Next: internship, then work-study</span></h4><p><span lang="fr">Stage de 2 mois et demi en systèmes, réseaux ou infrastructure, puis alternance pour ma 3e année.</span><span lang="en">A 2.5-month internship in systems, networks or infrastructure, then work-study for my third year.</span></p></li>
+        <li><time><span lang="fr">Juin – sept. 2026 · 3 mois</span><span lang="en">Jun – Sep 2026 · 3 months</span></time><h4><span lang="fr">Stagiaire ingénieur système, stage découverte</span><span lang="en">Systems engineer intern, discovery internship</span></h4><div class="org">Orange Business · Pessac · <span lang="fr">hybride</span><span lang="en">hybrid</span></div>
+          <ul>
+            <li><span lang="fr">Exploitation d'un périmètre de paiement critique : observation, puis réalisation de commandes et d'interventions sous la supervision de mon tuteur</span><span lang="en">Operations on a critical payment scope: first observing, then running commands and interventions under my tutor's supervision</span></li>
+            <li><span lang="fr">Traitement de tickets dans ServiceNow et OSM, accompagné par l'équipe</span><span lang="en">Handled tickets in ServiceNow and OSM, with the team's guidance</span></li>
+            <li><span lang="fr">Supervision et lecture des logs avec Grafana</span><span lang="en">Monitoring and log reading with Grafana</span></li>
+            <li><span lang="fr">Suivi des mises en production, formation à Azure et HAProxy</span><span lang="en">Followed releases, training on Azure and HAProxy</span></li>
+          </ul></li>
+        <li><time><span lang="fr">Nov. 2025 – mai 2026</span><span lang="en">Nov 2025 – May 2026</span></time><h4><span lang="fr">Bénévole</span><span lang="en">Volunteer</span></h4><div class="org">Linkee · <span lang="fr">programme PACT</span><span lang="en">PACT programme</span></div><p><span lang="fr">Plus de 36 heures d'engagement.</span><span lang="en">Over 36 hours of volunteering.</span></p></li>
+      </ol>
     </div>
+  </div>
 </section>
 
-<section id="contact" class="cta">
-  <span class="num">07</span>
-  <h2 data-i18n="contact.h">Me <em>contacter</em></h2>
-  <p data-i18n="contact.p">Je suis disponible pour un stage à partir de fin mai 2027. Écris-moi, je réponds volontiers.</p>
-  <p class="actions">
-    <a class="btn" href="mailto:nasraouimohamedrida@gmail.com">E-mail</a>
-    <a class="btn ghost" href="https://linkedin.com/in/mohamed-rida-nasraoui" rel="noopener">LinkedIn</a>
-    <a class="btn ghost" href="assets/cv/CV_NASRAOUI_M-R.pdf" download data-i18n="contact.cv">Télécharger mon CV</a>
-  </p>
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.filters button{min-height:44px;padding:0 2px;border:0;background:none;cursor:pointer;font-weight:700;font-size:15px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.filters button sup{font-size:11px;margin-left:2px}
+.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
+.filters button:hover{color:var(--ink)}
+.pj{border-bottom:1px solid var(--line)}
+.ph2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:16px 32px;align-items:start;padding:24px 0}
+.ph2 .meta{font-size:14px;color:var(--mute);font-weight:600;margin-top:6px}
+.ph2 h3{font-size:clamp(22px,2.2vw,28px)}
+.ph2 p{margin:0}
+.st{font-size:14px;color:var(--mute);margin-top:8px}
+.more{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:700;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.more b{display:inline-block;transition:transform .25s;font-size:18px;line-height:1}
+.more[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.more[aria-expanded=true] b{transform:rotate(45deg)}
+.more:hover{border-color:var(--red)}
+.tech{display:none;padding:0 0 28px}
+.pj.open .tech{display:block}
+.tech table{width:100%;border-collapse:collapse;font-size:15px}
+.tech th{text-align:left;vertical-align:top;width:11em;color:var(--mute);font-weight:600;padding:10px 16px 10px 0;border-top:1px solid var(--line)}
+.tech td{padding:10px 0;border-top:1px solid var(--line)}
+.tech ul{margin:0;padding-left:18px}
+.tech .lk{display:flex;flex-wrap:wrap;gap:8px}
+.tech .lk a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.tech .lk a.g{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+@media(max-width:560px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.filters button{flex:none}}
+@media(max-width:760px){.ph2{grid-template-columns:minmax(0,1fr)}.more{justify-self:start}.tech th{display:block;width:auto;padding-bottom:2px}.tech td{display:block;border-top:0;padding-top:0}.tech tr{display:block}}
+</style>
+<section class="sec in" id="projets">
+  <div class="sh"><h2><span lang="fr">Projets</span><span lang="en">Projects</span></h2><p><span lang="fr">Projets d'école et d'équipe. Ouvrez une fiche technique pour voir mon rôle et les détails.</span><span lang="en">School and team projects. Open a spec sheet to see my role and the details.</span></p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filtres"></div>
+  <div id="proj"></div>
 </section>
-</main>
-<footer><p>© 2026 Mohamed-Rida Nasraoui</p><a href="#top" data-i18n="up">Retour en haut ↑</a></footer>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.sk h3{font-size:16px;font-variation-settings:"wdth" 100;font-weight:700;padding-bottom:10px;border-bottom:3px solid var(--ink)}
+.sk ul{list-style:none;margin:0;padding:0}
+.sk li{padding:9px 0;border-bottom:1px solid var(--line);font-weight:600}
+.sk li small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.certs{margin-top:clamp(36px,5vw,60px)}
+.certs h3{font-size:20px;padding-bottom:10px;border-bottom:3px solid var(--ink)}
+.cert{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 24px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cert b{font-size:17px}
+.cert small{display:block;color:var(--mute);font-size:14px}
+.cert time{color:var(--mute);font-size:14px;white-space:nowrap}
+.cert a[hidden]{display:none}
+.cert a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1.5px solid var(--ink);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.cert a:hover{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cert{grid-template-columns:minmax(0,1fr) auto}.cert a{grid-column:1/-1;justify-self:start}}
+</style>
+<section class="sec in" id="skills">
+  <div class="sh"><h2><span lang="fr">Compétences</span><span lang="en">Skills</span></h2></div>
+  <div class="sk" id="sk"></div>
+  <div class="certs">
+    <h3><span lang="fr">Certifications</span><span lang="en">Certificates</span></h3>
+    <div class="cert"><div><b>IA &amp; GenAI Prompt Engineering · <span lang="fr">niveau 1</span><span lang="en">level 1</span></b><small>Liora</small></div><time><span lang="fr">Mai 2026</span><span lang="en">May 2026</span></time><a href="assets/certifs/prompt-engineering.pdf" target="_blank" rel="noopener"><span lang="fr">Voir le justificatif</span><span lang="en">View credential</span> ↗</a></div>
+    <div class="cert"><div><b>No Code TechAway · <span lang="fr">niveau 1</span><span lang="en">level 1</span></b><small>Liora</small></div><time><span lang="fr">Fév. 2026</span><span lang="en">Feb 2026</span></time><a href="assets/certifs/no-code-techaway.pdf" target="_blank" rel="noopener"><span lang="fr">Voir le justificatif</span><span lang="en">View credential</span> ↗</a></div>
+    <div class="cert"><div><b>Tech for All</b><small>DataScientest (Liora)</small></div><time><span lang="fr">Nov. 2025</span><span lang="en">Nov 2025</span></time><a href="assets/certifs/tech-for-all.pdf" target="_blank" rel="noopener"><span lang="fr">Voir le justificatif</span><span lang="en">View credential</span> ↗</a></div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact .in{padding-block:clamp(48px,7vw,104px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px 48px;align-items:end}
+.contact h2{font-size:clamp(34px,5.4vw,72px)}
+.contact h2 em{font-style:normal;color:var(--red)}
+.contact p{margin:16px 0 0;font-size:18px;max-width:46ch;opacity:.85}
+.ways{display:grid;gap:10px}
+.ways a,.ways button{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent);background:none;color:var(--bg);text-decoration:none;font-weight:700;font-size:15px;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.ways a.main{background:var(--red);border-color:var(--red);color:#fff}
+.ways a:hover,.ways button:hover{border-color:var(--bg)}
+footer{border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:22px;font-size:14px;opacity:.75}
+.egg{background:none;border:0;color:inherit;cursor:pointer;min-height:36px;padding:0 6px;font-family:"JetBrains Mono",monospace;font-weight:600}
+@media(max-width:760px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="contact" id="contact">
+  <div class="in">
+    <div>
+      <h2><span lang="fr">Discutons de votre <em>équipe</em>.</span><span lang="en">Let's talk about your <em>team</em>.</span></h2>
+      <p><span lang="fr">Vous cherchez un stagiaire ou un alternant en systèmes, infrastructure ou IA ? Écrivez-moi, je réponds vite.</span><span lang="en">Looking for an intern or work-study student in systems, infrastructure or AI? Write to me, I reply quickly.</span></p>
+    </div>
+    <div class="ways">
+      <a class="main" href="mailto:nasraouimohamedrida@gmail.com"><span>nasraouimohamedrida@gmail.com</span><span>→</span></a>
+      <button id="copyMail"><span><span lang="fr">Copier l'adresse e-mail</span><span lang="en">Copy e-mail address</span></span><span>⧉</span></button>
+      <a href="https://www.linkedin.com/in/mohamed-rida-nasraoui" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
+      <a href="https://github.com/" id="ghProfile" target="_blank" rel="noopener"><span>GitHub</span><span>↗</span></a>
+    </div>
+  </div>
+  <footer><div class="in"><span>© 2026 Mohamed-Rida Nasraoui</span><span><span lang="fr">Recruteur curieux ?</span><span lang="en">Curious recruiter?</span> <button class="egg" id="eggBtn" aria-label="Terminal">&gt;_</button></span></div></footer>
+</section>
+
+<style>
+.term{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:12px;background:rgba(0,0,0,.6)}
+.term.on{display:grid}
+.tw{width:min(760px,100%);height:min(480px,78svh);display:flex;flex-direction:column;background:#0d0d0c;color:#e9e7e1;font:14px/1.55 "JetBrains Mono",ui-monospace,monospace;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.tb{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;background:#1c1c1a;font-size:13px;color:#a3a29d}
+.tb i{width:11px;height:11px;border-radius:50%;background:#444}.tb i:first-child{background:#ff4a3d}
+.tb span{flex:1;text-align:center}
+.tb button{background:none;border:0;color:#e9e7e1;cursor:pointer;min-width:44px;min-height:40px}
+.out{flex:1;overflow:auto;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.out .c{color:#ff4a3d}.out .d{color:#a3a29d}
+.prompt{display:flex;gap:10px;padding:10px 16px;border-top:1px solid #2b2b29}
+.prompt label{color:#ff4a3d}
+.prompt input{flex:1;background:none;border:0;color:#e9e7e1;font:16px "JetBrains Mono",monospace;outline:none}
+.cur,.dot{position:fixed;left:0;top:0;pointer-events:none;z-index:60;border-radius:50%;display:none}
+.cur{width:32px;height:32px;margin:-16px 0 0 -16px;border:1.5px solid var(--ink);transition:width .2s,height .2s,margin .2s,border-color .2s}
+.dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--red)}
+.cur.big{width:56px;height:56px;margin:-28px 0 0 -28px;border-color:var(--red)}
+.contact .cur{border-color:var(--bg)}
+@media(pointer:fine){body.cc,body.cc a,body.cc button{cursor:none}body.cc.mv .cur,body.cc.mv .dot{display:block}}
+</style>
+<div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal">
+  <div class="tw">
+    <div class="tb"><i></i><i></i><i></i><span>rida@portfolio:~</span><button id="termClose" aria-label="Fermer / Close">✕</button></div>
+    <div class="out" id="out"></div>
+    <form class="prompt" id="termForm"><label for="cmd">$</label><input id="cmd" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="send"></form>
+  </div>
+</div>
+<div class="cur" id="cur"></div><div class="dot" id="dot"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const L=(fr,en)=>`<span lang="fr">${fr}</span><span lang="en">${en??fr}</span>`;
+const tr=v=>Array.isArray(v)?L(v[0],v[1]):v;
+const lang=()=>root.lang==='en'?'en':'fr';
+
+const GH_USER='Mohamed-Rida-NASRAOUI'; // ← ton pseudo GitHub ici
+const gh=r=>GH_USER?`https://github.com/${GH_USER}${r?'/'+r:''}`:'https://github.com/';
+const P=[
+{id:'jobboard',repo:'jobboard',cat:['web','data'],year:'2026',ctx:['Projet de groupe · 3 personnes','Group project · team of 3'],title:'JobBoard',
+ sum:["Site d'offres d'emploi en ligne : les candidats s'inscrivent, consultent les offres et postulent.","A live job board: candidates sign up, browse offers and apply."],
+ stack:'PHP · MySQL · PDO · HTML · CSS',
+ role:["Développeur base de données et authentification.","Database and authentication developer."],
+ pts:[["Schéma de la base : tables users, offres et candidatures","Connexion PDO centralisée","Inscription avec mot de passe haché","Connexion et déconnexion par sessions, en-tête commun","Bonus livré : filtres et tri des offres"],["Database schema: users, offers and applications tables","Centralised PDO connection","Sign-up with hashed passwords","Session-based login and logout, shared header","Bonus shipped: offer filters and sorting"]],
+ links:[['https://jobboard.great-site.net','Voir le site','Live site']]},
+{id:'ryexplain',repo:'',cat:['ia','web'],year:'2026',ctx:['Hackathon ECE · équipe RY Labs','ECE hackathon · RY Labs team'],title:'RY Explain',
+ sum:["Quand un système automatisé refuse un crédit ou bloque une commande, le revendeur ne sait pas pourquoi. RY Explain traduit ces décisions en explications claires.","When an automated system refuses credit or blocks an order, the reseller never learns why. RY Explain turns those decisions into clear explanations."],
+ stack:'JavaScript · HTML · CSS · '+L('éthique de l\'IA','AI ethics'),
+ role:["Projet d'équipe en 3 heures : problème, prototype et pitch devant un jury d'investisseurs.","A 3-hour team project: problem, prototype and pitch to an investor jury."],
+ pts:[["Cadre imposé : télécoms, fabricants et grossistes, éthique de l'IA","Prototype web avec un moteur d'explication en JavaScript","Deck de 14 slides sur le plan Sequoia, pitch de 12 minutes"],["Imposed brief: telecoms, manufacturers and wholesalers, AI ethics","Web prototype with a JavaScript explanation engine","14-slide deck on the Sequoia outline, 12-minute pitch"]],
+ links:[]},
+{id:'potago',repo:'',cat:['ia'],year:'2026',ctx:['Cours IA générative · ECE','Generative AI course · ECE'],title:L('Assistant support POTAGO','POTAGO support assistant'),
+ sum:["Assistant IA de support client pour une marque de kits de potager livrés à domicile.","An AI customer-support assistant for a home-delivered garden kit brand."],
+ stack:'GenAI · Prompt engineering · '+L('base de connaissances','knowledge base'),
+ role:["Conception, cadrage et tests de l'assistant.","Designed, scoped and tested the assistant."],
+ pts:[["Instructions structurées en cinq blocs","Périmètre explicite : ce que l'assistant fait et refuse","Base documentaire dédiée","Grille de tests pour valider les réponses"],["Instructions structured in five blocks","Explicit scope: what the assistant does and refuses","Dedicated knowledge base","Test grid to validate answers"]],
+ links:[]},
+{id:'dico',repo:'dictionnaire-c',cat:['c'],year:'2026',ctx:['Projet de groupe · ECE','Group project · ECE'],title:L('Dictionnaire bilingue en C','Bilingual dictionary in C'),
+ sum:["Application console de dictionnaire français ↔ anglais, avec un mini-jeu de traduction.","A French ↔ English dictionary console app, with a translation mini-game."],
+ stack:'C · malloc / realloc · '+L('fichiers','file I/O'),
+ role:["Développé en groupe pour un cours de programmation en C.","Built as a team for a C programming course."],
+ pts:[["Traduction FR → EN et EN → FR, définitions","Ajout et suppression de mots","Tableau dynamique géré avec malloc et realloc","Sauvegarde et chargement dans dict.txt","Code modulaire : main.c, dictionnaire.c, dictionnaire.h"],["FR → EN and EN → FR translation, definitions","Add and delete words","Dynamic array managed with malloc and realloc","Save and load from dict.txt","Modular code: main.c, dictionnaire.c, dictionnaire.h"]],
+ links:[]},
+{id:'banque',repo:'java-gestion-banque',cat:['java'],year:'2026',ctx:['TP individuel · ECE','Individual lab · ECE'],title:L('Gestion d\'une banque','Bank management'),
+ sum:["Application Java de comptes courants et d'épargne, avec historique des opérations et extrait de compte.","A Java app for current and savings accounts, with transaction history and statements."],
+ stack:'Java · '+L('POO','OOP'),
+ role:["Conception et développement complets.","Full design and development."],
+ pts:[["Classe abstraite Compte, sous-classes CompteCourant (découvert autorisé) et CompteEpargne (taux d'intérêt)","Frais sur les retraits, refus si le découvert est dépassé, versement des intérêts","Héritage, polymorphisme, membres static et énumération des types d'opération","Historique daté et extrait de compte formaté, packages app, model et service"],["Abstract Account class, Current (overdraft) and Savings (interest rate) subclasses","Withdrawal fees, refusal beyond overdraft, interest payments","Inheritance, polymorphism, static members and an operation-type enum","Dated history and formatted statement, app, model and service packages"]],
+ links:[]},
+{id:'cinema',repo:'sql-cinema',cat:['data'],year:'2026',ctx:['Projet fil rouge en binôme · ECE','Pair project · ECE'],title:L('Base de données d\'un cinéma','Cinema complex database'),
+ sum:["Base MySQL complète pour gérer un complexe de cinéma : salles, places, films, séances, réservations et billets.","A complete MySQL database to run a cinema complex: rooms, seats, films, screenings, bookings and tickets."],
+ stack:'MySQL 8 · SQL · '+L('MCD','data modelling'),
+ role:["Analyse du besoin, modélisation et développement SQL, en binôme.","Requirements analysis, data modelling and SQL development, as a pair."],
+ pts:[["Analyse du besoin et MCD : une place ne peut pas être réservée deux fois pour la même séance","17 tables avec clés étrangères, contraintes UNIQUE et CHECK","32 requêtes : jointures, agrégats, sous-requêtes","Vues métier : taux de remplissage, chiffre d'affaires par film et par genre","Fonctions et procédures stockées de réservation et d'annulation, avec transactions"],["Requirements and data model: a seat can't be booked twice for the same screening","17 tables with foreign keys, UNIQUE and CHECK constraints","32 queries: joins, aggregates, subqueries","Business views: occupancy rate, revenue by film and genre","Stored functions and booking/cancellation procedures with transactions"]],
+ links:[]},
+{id:'ecole',repo:'',cat:['java'],year:'2026',ctx:['TP individuel · ECE','Individual lab · ECE'],title:L('Gestion d\'un établissement scolaire','School management system'),
+ sum:["Application console Java pour gérer un établissement scolaire, puis débogage complet du projet.","A Java console app to manage a school, followed by a full debugging lab."],
+ stack:'Java · IntelliJ IDEA · '+L('tests','testing'),
+ role:["Développement puis correction des bugs.","Development, then bug fixing."],
+ pts:[["Organisation en packages, README et compte rendu de tests","Correction d'erreurs de compilation et d'exécution","Ajout de tests manuels","Rapport classant chaque erreur corrigée par type"],["Package structure, README and test report","Fixed compile-time and runtime errors","Added manual tests","Report classifying each fixed bug by type"]],
+ links:[]},
+{id:'mongo',repo:'',cat:['data'],year:'2026',ctx:['Atelier NoSQL · ECE','NoSQL workshop · ECE'],title:L('Base cinéma MongoDB','MongoDB cinema database'),
+ sum:["Base NoSQL autour du cinéma : films, personnes, commentaires et utilisateurs.","A NoSQL cinema database: films, people, reviews and users."],
+ stack:'MongoDB · Compass · NoSQL',
+ role:["Modélisation et insertion des données.","Data modelling and insertion."],
+ pts:[["Quatre collections reliées","Documents organisés par sagas de films","Insertion et requêtes dans MongoDB Compass"],["Four related collections","Documents organised by film sagas","Insertion and queries in MongoDB Compass"]],
+ links:[]}
+];
+const CATS=[['all','Tous','All'],['ia','IA','AI'],['web','Web','Web'],['data','Données','Data'],['java','Java','Java'],['c','C','C']];
+const SK=[
+[['Langages','Languages'],['Python','C','Java','PHP','SQL','JavaScript','HTML / CSS']],
+[['Systèmes et exploitation','Systems and operations'],['Linux','Grafana','ServiceNow',['Azure',L('Formation pendant le stage','Training during internship')],['HAProxy',L('Formation pendant le stage','Training during internship')]]],
+[['IA et données','AI and data'],['Prompt engineering',L('Assistants IA générative','Generative AI assistants'),'MySQL','MongoDB']],
+[['Outils','Tools'],['Git / GitHub','VS Code','IntelliJ IDEA','DataGrip','Code::Blocks','Google Colab']]
+];
+
+$('#sk').innerHTML=SK.map(([h,items])=>`<div><h3>${tr(h)}</h3><ul>${items.map(i=>Array.isArray(i)?`<li>${i[0]}<small>${i[1]}</small></li>`:`<li>${i}</li>`).join('')}</ul></div>`).join('');
+$('#ghProfile').href=gh('');$('#nP').dataset.n=P.length;$('#nP').textContent=P.length;
+
+let cat=store.get('rida-cat')||'all';if(!CATS.some(c=>c[0]===cat))cat='all';
+const row=p=>`<article class="pj" id="p-${p.id}"><div class="ph2">
+<div><h3>${p.title}</h3><div class="meta">${p.year} · ${tr(p.ctx)}</div></div>
+<div><p>${tr(p.sum)}</p><div class="st">${p.stack}</div></div>
+<button class="more" aria-expanded="false" aria-controls="t-${p.id}">${L('Fiche technique','Spec sheet')} <b>+</b></button></div>
+<div class="tech" id="t-${p.id}"><table><tbody>
+<tr><th>${L('Mon rôle','My role')}</th><td>${tr(p.role)}</td></tr>
+<tr><th>${L('Points techniques','Technical points')}</th><td><ul lang="fr">${p.pts[0].map(x=>`<li>${x}</li>`).join('')}</ul><ul lang="en">${p.pts[1].map(x=>`<li>${x}</li>`).join('')}</ul></td></tr>
+${(p.links.length||p.repo)?`<tr><th>${L('Liens','Links')}</th><td><div class="lk">${p.links.map(([h,f,e])=>`<a href="${h}" target="_blank" rel="noopener">${L(f,e)} ↗</a>`).join('')}${p.repo?`<a class="g" href="${gh(p.repo)}" target="_blank" rel="noopener">${L('Code sur GitHub','Code on GitHub')} ↗</a>`:''}</div></td></tr>`:''}
+</tbody></table></div></article>`;
+const drawP=()=>{
+ $('#filters').innerHTML=CATS.map(([k,f,e])=>{const n=k==='all'?P.length:P.filter(p=>p.cat.includes(k)).length;return `<button data-k="${k}" aria-pressed="${k===cat}">${L(f,e)}<sup>${n}</sup></button>`}).join('');
+ $('#proj').innerHTML=P.filter(p=>cat==='all'||p.cat.includes(cat)).map(row).join('');
+};
+drawP();
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;store.set('rida-cat',cat);drawP()});
+$('#proj').addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const c=b.closest('.pj');const o=c.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+const setLang=l=>{root.lang=l;$('#langBtn').textContent=l==='fr'?'EN':'FR';store.set('rida-lang',l)};
+setLang(store.get('rida-lang')||'fr');
+$('#langBtn').addEventListener('click',()=>setLang(lang()==='fr'?'en':'fr'));
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const themeLabel=()=>{$('#themeBtn').textContent=isDark()?'☀':'☾'};
+const savedT=store.get('rida-theme');if(savedT==='dark'||savedT==='light')root.dataset.theme=savedT;themeLabel();
+const toggleTheme=()=>{root.dataset.theme=isDark()?'light':'dark';store.set('rida-theme',root.dataset.theme);themeLabel()};
+$('#themeBtn').addEventListener('click',toggleTheme);
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){$$('#nums b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};b.textContent='0';requestAnimationFrame(step)})}
+
+const cur=$('#cur'),dot=$('#dot');let mx=0,my=0,cx=0,cy=0,moving=false;
+const fine=matchMedia('(pointer:fine)').matches;
+if(fine&&!reduce)document.body.classList.add('cc');
+const follow=()=>{cx+=(mx-cx)*.22;cy+=(my-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px)`;if(Math.abs(mx-cx)+Math.abs(my-cy)>.5)requestAnimationFrame(follow);else moving=false};
+window.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;document.body.classList.add('mv');mx=e.clientX;my=e.clientY;root.style.setProperty('--mx',mx+'px');root.style.setProperty('--my',my+'px');dot.style.transform=`translate(${mx}px,${my}px)`;if(!moving){moving=true;requestAnimationFrame(follow)}});
+document.addEventListener('pointerover',e=>{cur.classList.toggle('big',!!e.target.closest('a,button'))});
+
+const navs=$$('.links a,.mnav a');
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))})},{rootMargin:'-35% 0px -60% 0px'});
+$$('#parcours,#projets,#skills,#contact').forEach(s=>io.observe(s));
+
+$('#copyMail').addEventListener('click',async e=>{const b=e.currentTarget.firstElementChild;try{await navigator.clipboard.writeText('nasraouimohamedrida@gmail.com');b.innerHTML=L('Adresse copiée','Address copied')}catch(err){b.innerHTML=L('Copie bloquée : sélectionnez l\'adresse','Copy blocked: select the address')}});
+
+const term=$('#term'),out=$('#out'),cmd=$('#cmd');
+const txt=h=>{const d=document.createElement('div');d.innerHTML=h;const s=d.querySelector(`[lang=${lang()}]`);return s?s.textContent:d.textContent};
+const T=(fr,en)=>lang()==='en'?en:fr;
+const line=(t,cls)=>{const d=document.createElement('div');if(cls)d.className=cls;d.textContent=t;out.appendChild(d);out.scrollTop=out.scrollHeight};
+const open=()=>{term.classList.add('on');document.body.classList.remove('cc');if(!out.childElementCount)line(T('Terminal de Rida. Tape help pour voir les commandes.','Rida\'s terminal. Type help to list commands.'),'d');if(fine)setTimeout(()=>cmd.focus(),30)};
+const close=()=>{term.classList.remove('on');if(fine&&!reduce)document.body.classList.add('cc')};
+const C={
+help:()=>T('Commandes : whoami, projets, skills, contact, uptime, ls, cd <section>, lang fr|en, theme, clear, exit','Commands: whoami, projects, skills, contact, uptime, ls, cd <section>, lang fr|en, theme, clear, exit'),
+whoami:()=>T('Mohamed-Rida Nasraoui, étudiant IA et systèmes à l\'ECE Bordeaux. Premier stage chez Orange Business, en ingénierie système.','Mohamed-Rida Nasraoui, AI and systems student at ECE Bordeaux. First internship at Orange Business, in systems engineering.'),
+projets:()=>P.map(p=>`• ${p.year}  ${txt(p.title)}`).join('\n'),
+skills:()=>SK.map(g=>`${T(g[0][0],g[0][1])} : ${g[1].map(i=>txt(Array.isArray(i)?i[0]:i)).join(', ')}`).join('\n'),
+contact:()=>'mail      nasraouimohamedrida@gmail.com\nlinkedin  linkedin.com/in/mohamed-rida-nasraoui',
+uptime:()=>T('Disponible : stage dès fin mai 2027, puis alternance.','Available: internship from late May 2027, then work-study.'),
+ls:()=>'parcours/  projets/  skills/  contact/',
+theme:()=>{toggleTheme();return T('Thème changé.','Theme switched.')},
+clear:()=>{out.innerHTML='';return null},
+exit:()=>{close();return null}
+};
+C.projects=C.projets;
+$('#termForm').addEventListener('submit',e=>{e.preventDefault();const raw=cmd.value.trim();cmd.value='';if(!raw)return;line('$ '+raw,'c');const [c0,...args]=raw.toLowerCase().split(/\s+/);let r;
+ if(c0==='lang'&&(args[0]==='fr'||args[0]==='en')){setLang(args[0]);r=args[0]==='fr'?'Langue : français.':'Language: English.'}
+ else if(c0==='cd'){const m={parcours:'parcours',journey:'parcours',projets:'projets',projects:'projets',skills:'skills',contact:'contact'};const k=m[(args[0]||'').replace('/','')];if(k){close();document.getElementById(k).scrollIntoView();return}r=T('Section inconnue. Essaie ls.','Unknown section. Try ls.')}
+ else if(c0==='sudo')r=T('Permission refusée. Mais pour un stage, on peut en discuter.','Permission denied. An internship, though, is open for discussion.');
+ else if(Object.hasOwn(C,c0))r=C[c0]();
+ else r=T(`Commande introuvable : ${c0}. Tape help.`,`Command not found: ${c0}. Type help.`);
+ if(r)line(r)});
+$('#eggBtn').addEventListener('click',open);
+$('#termClose').addEventListener('click',close);
+term.addEventListener('click',e=>{if(e.target===term)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&term.classList.contains('on'))close();else if((e.key==='`'||e.key==='²')&&!term.classList.contains('on')&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();open()}});
+}
+</script>
 </body>
 </html>

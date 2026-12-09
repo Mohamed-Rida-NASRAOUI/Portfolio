@@ -1,24 +1,28 @@
 # Portfolio – Mohamed-Rida Nasraoui
 
-Site vitrine personnel et professionnel, bilingue (français / anglais), présentant mon parcours en Bachelor Informatique à l’ECE Bordeaux, mon stage chez Orange Business, mes projets et mes compétences.
+Site personnel bilingue (français / anglais) : mon parcours en Bachelor Informatique, spécialité intelligence artificielle, à l'ECE Bordeaux, mon stage d'ingénieur système chez Orange Business, mes projets et mes compétences.
+
+**En ligne :** https://mohamed-rida-nasraoui.github.io/Portfolio/
 
 ## Fonctionnalités
-- Design sombre, responsive (ordinateur, tablette, téléphone)
-- Bascule FR / EN
-- Menu mobile accessible au clavier
-- Animations discrètes, désactivées si l’utilisateur demande de réduire les animations (`prefers-reduced-motion`)
+- Bascule français / anglais et mode clair / sombre (choix mémorisés)
+- Projets filtrables par technologie, avec une fiche technique dépliable pour chacun
+- Frises de formation et d'expériences, compteurs animés
+- Adapté à l'ordinateur, à la tablette et au téléphone
+- Animations désactivées si le système demande de réduire les animations
+- Un petit terminal caché pour les curieux (touche `²` ou bouton `>_` en bas de page)
 
 ## Technologies
-HTML5 · CSS3 · JavaScript natif · Git / GitHub · GitHub Pages. Aucune dépendance externe, aucune donnée collectée.
+HTML5 · CSS3 · JavaScript natif · GitHub Pages. Un seul fichier `index.html`, sans framework.
 
 ## Structure
-- `index.html` : contenu
-- `css/style.css` : design et animations
-- `js/script.js` : menu, traduction et interactions
-- `assets/` : images et CV
+- `index.html` : contenu, styles et scripts
+- `assets/images/` : photo
+- `assets/cv/` : CV en PDF
+- `assets/certifs/` : attestations de certification
 
 ## Lancer en local
-Ouvrir `index.html` dans un navigateur, ou utiliser l’extension Live Server de VS Code.
+Ouvrir `index.html` dans un navigateur, ou utiliser l'extension Live Server de VS Code.
 
 ## Contact
-[LinkedIn](https://linkedin.com/in/mohamed-rida-nasraoui)
+nasraouimohamedrida@gmail.com · [LinkedIn](https://linkedin.com/in/mohamed-rida-nasraoui)
