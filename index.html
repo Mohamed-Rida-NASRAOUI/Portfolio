@@ -17,10 +17,10 @@
 /* VOICE sûr de lui, précis, sans effets gratuits
    IDEA la brochure d'un modèle automobile : un nom en très grand, une fiche technique, des modèles (projets) avec leurs spécifications
    PICTURE le portrait encadré à côté d'une fiche technique chiffrée, sous le nom en lettres étirées
-   COLOUR blanc / nuit #0f0f0f, encre noire, gris acier, un rouge course #d6261c réservé aux repères actifs
+   COLOUR blanc / nuit #081426, encre noire, gris acier, un bleu #1f6feb, celui de la bannière LinkedIn, réservé aux repères actifs
    TYPE Archivo étiré (wdth 125, 800) pour les titres, Archivo normal pour le texte, JetBrains Mono seulement dans le terminal
    LAYOUT laptop : nom pleine largeur puis trois colonnes photo / présentation / fiche ; téléphone : nom, photo et présentation côte à côte, fiche en dessous */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#0f0f0f,#f1f0ec);--mute:light-dark(#5e5e5a,#a3a29d);--steel:light-dark(#efefec,#1b1b1a);--line:light-dark(#d9d9d4,#2e2e2c);--red:light-dark(#d6261c,#ff4a3d)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081426);--ink:light-dark(#061a3a,#eaf0f9);--mute:light-dark(#526075,#9fb0c8);--steel:light-dark(#eaf0f9,#10213c);--line:light-dark(#d3dceb,#213452);--accent:light-dark(#1f6feb,#3f87f5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -29,9 +29,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system
 :root[lang=fr] body [lang=en],:root[lang=en] body [lang=fr]{display:none}
 h1,h2,h3{margin:0;line-height:1.02;letter-spacing:-.01em;font-variation-settings:"wdth" 125;font-weight:800;text-wrap:balance}
 a{color:inherit}button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .in{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(440px circle at var(--mx,80%) var(--my,10%),color-mix(in srgb,var(--red) 9%,transparent),transparent 70%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(440px circle at var(--mx,80%) var(--my,10%),color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -41,17 +41,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar .top{display:flex;align-items:center;gap:20px;min-height:60px}
 .logo{font-weight:900;font-variation-settings:"wdth" 125;text-decoration:none;font-size:18px;letter-spacing:.02em}
-.logo b{color:var(--red)}
+.logo b{color:var(--accent)}
 .links{display:flex;gap:22px;margin-left:auto}
 .links a{text-decoration:none;font-weight:600;font-size:15px;padding:18px 0;border-bottom:3px solid transparent}
-.links a:hover,.links a.on{border-color:var(--red)}
+.links a:hover,.links a.on{border-color:var(--accent)}
 .sw{display:flex;gap:6px}
 .sw button{min-width:44px;min-height:40px;padding:0 10px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:700;font-size:14px}
 .sw button:hover{border-color:var(--ink)}
 @media(max-width:860px){.links{display:none}.sw{margin-left:auto}}
 .mnav{display:none;overflow-x:auto;gap:4px;border-top:1px solid var(--line);scrollbar-width:none}
 .mnav a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;white-space:nowrap}
-.mnav a.on{box-shadow:inset 0 -3px var(--red)}
+.mnav a.on{box-shadow:inset 0 -3px var(--accent)}
 @media(max-width:860px){.mnav{display:flex}}
 </style>
 <header class="bar">
@@ -82,21 +82,21 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .name span{display:block}
 .name .l2{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .role{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:20px;font-weight:700;font-size:clamp(16px,1.6vw,20px)}
-.role i{width:28px;height:3px;background:var(--red);align-self:center}
+.role i{width:28px;height:3px;background:var(--accent);align-self:center}
 .grid3{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);margin-top:clamp(28px,4vw,52px);align-items:start}
 .av{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 30%;flex:none;align-self:center;filter:grayscale(.15)}
 .pitch p{margin:0 0 14px;font-size:clamp(17px,1.5vw,20px);max-width:52ch}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .btn{min-height:46px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid var(--ink)}
 .btn.p{background:var(--ink);color:var(--bg)}
-.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .spec{border-top:3px solid var(--ink)}
 .spec h2{font-size:15px;font-variation-settings:"wdth" 100;font-weight:700;padding:10px 0;border-bottom:1px solid var(--line)}
 .spec dl{margin:0}
 .spec dl>div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .spec dt{color:var(--mute)}
 .spec dd{margin:0;font-weight:600}
-.spec .now dd{color:var(--red)}
+.spec .now dd{color:var(--accent)}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
 .nums div{padding:4px 12px 0 0}
 .nums b{display:block;font-size:clamp(32px,3.4vw,46px);font-weight:900;font-variation-settings:"wdth" 125;line-height:1;font-variant-numeric:tabular-nums}
@@ -129,7 +129,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
         <div class="now"><dt><span lang="fr">Disponible</span><span lang="en">Available</span></dt><dd><span lang="fr">Stage dès fin mai 2027, alternance dès septembre 2027</span><span lang="en">Internship from late May 2027, work-study from September 2027</span></dd></div>
       </dl>
       <div class="nums" id="nums">
-        <div><b data-n="8" id="nP">8</b><span lang="fr">projets</span><span lang="en">projects</span></div>
+        <div><b data-n="9" id="nP">9</b><span lang="fr">projets</span><span lang="en">projects</span></div>
         <div><b data-n="3">3</b><span lang="fr">mois en entreprise</span><span lang="en">months in industry</span></div>
         <div><b data-n="4">4</b><span lang="fr">certifications</span><span lang="en">certificates</span></div>
       </div>
@@ -148,9 +148,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .tl::before{content:"";position:absolute;left:5px;top:8px;bottom:12px;width:2px;background:var(--line)}
 .tl>li{position:relative;padding:0 0 28px 32px}
 .tl>li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;background:var(--bg);border:2px solid var(--ink)}
-.tl>li.now::before{background:var(--red);border-color:var(--red)}
+.tl>li.now::before{background:var(--accent);border-color:var(--accent)}
 .tl time{display:block;font-weight:700;font-size:14px;color:var(--mute)}
-.tl .now time{color:var(--red)}
+.tl .now time{color:var(--accent)}
 .tl h4{margin:2px 0 0;font-size:19px;line-height:1.25;font-weight:800}
 .tl .org{font-size:15px;color:var(--mute)}
 .tl p{margin:8px 0 0}
@@ -171,7 +171,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
     <div>
       <h3><span lang="fr">Expériences</span><span lang="en">Experience</span></h3>
       <ol class="tl">
-        <li class="now"><time><span lang="fr">Mai 2027</span><span lang="en">May 2027</span></time><h4><span lang="fr">Prochaine étape : stage puis alternance</span><span lang="en">Next: internship, then work-study</span></h4><p><span lang="fr">Stage de 2 mois et demi en informatique (développement, données, systèmes, réseaux ou IA), puis alternance à partir de septembre 2027 pour ma 3e année.</span><span lang="en">A 2.5-month internship in computer science (development, data, systems, networks or AI), then work-study from September 2027 for my third year.</span></p></li>
+        <li class="now"><time><span lang="fr">Mai 2027</span><span lang="en">May 2027</span></time><h4><span lang="fr">Prochaine étape : stage puis alternance</span><span lang="en">Next: internship, then work-study</span></h4><p><span lang="fr">Stage de 2 à 3 mois en informatique (développement, données, systèmes, réseaux ou IA), puis alternance à partir de septembre 2027 pour ma 3e année.</span><span lang="en">A 2 to 3-month internship in computer science (development, data, systems, networks or AI), then work-study from September 2027 for my third year.</span></p></li>
         <li><time><span lang="fr">Juin – sept. 2026 · 3 mois</span><span lang="en">Jun – Sep 2026 · 3 months</span></time><h4><span lang="fr">Stagiaire ingénieur système</span><span lang="en">Systems engineer intern</span></h4><div class="org">Orange Business · Pessac · <span lang="fr">hybride</span><span lang="en">hybrid</span></div>
           <ul>
             <li><span lang="fr">Participation au suivi d'exploitation d'un périmètre de paiement critique</span><span lang="en">Took part in operations monitoring on a critical payment scope</span></li>
@@ -189,7 +189,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .filters{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:12px;border-bottom:1px solid var(--line)}
 .filters button{min-height:44px;padding:0 2px;border:0;background:none;cursor:pointer;font-weight:700;font-size:15px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
 .filters button sup{font-size:11px;margin-left:2px}
-.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
+.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
 .filters button:hover{color:var(--ink)}
 .pj{border-bottom:1px solid var(--line)}
 .ph2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:16px 32px;align-items:start;padding:24px 0}
@@ -201,7 +201,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .more b{display:inline-block;transition:transform .25s;font-size:18px;line-height:1}
 .more[aria-expanded=true]{background:var(--ink);color:var(--bg)}
 .more[aria-expanded=true] b{transform:rotate(45deg)}
-.more:hover{border-color:var(--red)}
+.more:hover{border-color:var(--accent)}
 .tech{display:none;padding:0 0 28px}
 .pj.open .tech{display:block}
 .tech table{width:100%;border-collapse:collapse;font-size:15px}
@@ -209,7 +209,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .tech td{padding:10px 0;border-top:1px solid var(--line)}
 .tech ul{margin:0;padding-left:18px}
 .tech .lk{display:flex;flex-wrap:wrap;gap:8px}
-.tech .lk a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.tech .lk a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
 .tech .lk a.g{background:none;color:var(--ink);border:1.5px solid var(--ink)}
 @media(max-width:560px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.filters button{flex:none}}
 @media(max-width:760px){.ph2{grid-template-columns:minmax(0,1fr)}.more{justify-self:start}.tech th{display:block;width:auto;padding-bottom:2px}.tech td{display:block;border-top:0;padding-top:0}.tech tr{display:block}}
@@ -234,7 +234,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .cert time{color:var(--mute);font-size:14px;white-space:nowrap}
 .cert a[hidden]{display:none}
 .cert a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1.5px solid var(--ink);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
-.cert a:hover{background:var(--red);border-color:var(--red);color:#fff}
+.cert a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 @media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.cert{grid-template-columns:minmax(0,1fr) auto}.cert a{grid-column:1/-1;justify-self:start}}
 </style>
@@ -254,11 +254,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .contact{background:var(--ink);color:var(--bg)}
 .contact .in{padding-block:clamp(48px,7vw,104px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px 48px;align-items:end}
 .contact h2{font-size:clamp(34px,5.4vw,72px)}
-.contact h2 em{font-style:normal;color:var(--red)}
+.contact h2 em{font-style:normal;color:var(--accent)}
 .contact p{margin:16px 0 0;font-size:18px;max-width:46ch;opacity:.85}
 .ways{display:grid;gap:10px}
 .ways a,.ways button{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent);background:none;color:var(--bg);text-decoration:none;font-weight:700;font-size:15px;cursor:pointer;text-align:left;overflow-wrap:anywhere}
-.ways a.main{background:var(--red);border-color:var(--red);color:#fff}
+.ways a.main{background:var(--accent);border-color:var(--accent);color:#fff}
 .ways a:hover,.ways button:hover{border-color:var(--bg)}
 footer{border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:22px;font-size:14px;opacity:.75}
@@ -284,20 +284,20 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
 <style>
 .term{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:12px;background:rgba(0,0,0,.6)}
 .term.on{display:grid}
-.tw{width:min(760px,100%);height:min(480px,78svh);display:flex;flex-direction:column;background:#0d0d0c;color:#e9e7e1;font:14px/1.55 "JetBrains Mono",ui-monospace,monospace;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.tb{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;background:#1c1c1a;font-size:13px;color:#a3a29d}
-.tb i{width:11px;height:11px;border-radius:50%;background:#444}.tb i:first-child{background:#ff4a3d}
+.tw{width:min(760px,100%);height:min(480px,78svh);display:flex;flex-direction:column;background:#081426;color:#eaf0f9;font:14px/1.55 "JetBrains Mono",ui-monospace,monospace;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.tb{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;background:#10213c;font-size:13px;color:#9fb0c8}
+.tb i{width:11px;height:11px;border-radius:50%;background:#444}.tb i:first-child{background:#5aa2ff}
 .tb span{flex:1;text-align:center}
-.tb button{background:none;border:0;color:#e9e7e1;cursor:pointer;min-width:44px;min-height:40px}
+.tb button{background:none;border:0;color:#eaf0f9;cursor:pointer;min-width:44px;min-height:40px}
 .out{flex:1;overflow:auto;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
-.out .c{color:#ff4a3d}.out .d{color:#a3a29d}
-.prompt{display:flex;gap:10px;padding:10px 16px;border-top:1px solid #2b2b29}
-.prompt label{color:#ff4a3d}
-.prompt input{flex:1;background:none;border:0;color:#e9e7e1;font:16px "JetBrains Mono",monospace;outline:none}
+.out .c{color:#5aa2ff}.out .d{color:#9fb0c8}
+.prompt{display:flex;gap:10px;padding:10px 16px;border-top:1px solid #213452}
+.prompt label{color:#5aa2ff}
+.prompt input{flex:1;background:none;border:0;color:#eaf0f9;font:16px "JetBrains Mono",monospace;outline:none}
 .cur,.dot{position:fixed;left:0;top:0;pointer-events:none;z-index:60;border-radius:50%;display:none}
 .cur{width:32px;height:32px;margin:-16px 0 0 -16px;border:1.5px solid var(--ink);transition:width .2s,height .2s,margin .2s,border-color .2s}
-.dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--red)}
-.cur.big{width:56px;height:56px;margin:-28px 0 0 -28px;border-color:var(--red)}
+.dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--accent)}
+.cur.big{width:56px;height:56px;margin:-28px 0 0 -28px;border-color:var(--accent)}
 .contact .cur{border-color:var(--bg)}
 @media(pointer:fine){body.cc,body.cc a,body.cc button{cursor:none}body.cc.mv .cur,body.cc.mv .dot{display:block}}
 </style>
@@ -333,6 +333,12 @@ const P=[
  stack:'PHP 8 · MySQL · PDO · JavaScript · HTML · CSS',
  role:["Conception et développement complets.","Full design and development."],
  pts:[["Tableau de bord : une candidature passe en rouge après 10 jours sans réponse, délai réglable","Ajout, modification, suppression et filtres par statut et par contrat","Historique des relances, relié aux candidatures par une clé étrangère","Statistiques (entretiens, taux de réponse) et export CSV pour Excel","Requêtes préparées PDO et jeton CSRF sur les formulaires","Interface en français et en anglais"],["Dashboard: an application turns red after 10 days without a reply, with an adjustable delay","Add, edit, delete, and filter by status and contract type","Follow-up history, linked to applications by a foreign key","Statistics (interviews, response rate) and CSV export for Excel","PDO prepared statements and CSRF token on forms","French and English interface"]],
+ links:[]},
+{id:'fifa',repo:'',cat:['ia','data'],year:'2026',ctx:['Projet en binôme · ECE','Pair project · ECE'],title:L('Machine Learning sur FIFA 18','Machine learning on FIFA 18'),
+ sum:["Analyse d'un jeu de données de près de 18 000 joueurs : estimer leur valeur marchande et repérer les grands espoirs.","Analysis of a dataset of nearly 18,000 players: estimating market value and spotting top prospects."],
+ stack:'Python · Pandas · scikit-learn · Google Colab',
+ role:["Projet réalisé en binôme.","Built as a pair."],
+ pts:[["Nettoyage et préparation des données avec Pandas et des expressions régulières","Régression de la valeur marchande","Classification des « grands espoirs » : potentiel − note ≥ 10 points","Profondeur de l'arbre de décision choisie par validation croisée","Regroupement des profils de joueurs avec K-Means"],["Data cleaning and preparation with Pandas and regular expressions","Regression of market value","Classification of top prospects: potential − rating ≥ 10 points","Decision-tree depth chosen by cross-validation","Clustering of player profiles with K-Means"]],
  links:[]},
 {id:'cinema',repo:'sql-cinema',cat:['data'],year:'2026',ctx:['Projet fil rouge en binôme · ECE','Pair project · ECE'],title:L('Base de données d\'un cinéma','Cinema complex database'),
  sum:["Base MySQL complète pour gérer un complexe de cinéma : salles, places, films, séances, réservations et billets.","A complete MySQL database to run a cinema complex: rooms, seats, films, screenings, bookings and tickets."],
@@ -373,9 +379,9 @@ const P=[
 ];
 const CATS=[['all','Tous','All'],['ia','IA','AI'],['web','Web','Web'],['data','Données','Data'],['java','Java','Java'],['c','C','C']];
 const SK=[
-[['Langages','Languages'],['C','Java','PHP','SQL','JavaScript','HTML / CSS',['Python',L('En cours d\'apprentissage','Currently learning')]]],
+[['Langages','Languages'],['C','Java','PHP','SQL','JavaScript','HTML / CSS',['Python',L('Intermédiaire, en cours d\'apprentissage','Intermediate, still learning')],['C++',L('Bases','Basics')]]],
 [['Systèmes et exploitation','Systems and operations'],['Linux','Grafana','ServiceNow',['Azure',L('Formation pendant le stage','Training during internship')],['HAProxy',L('Formation pendant le stage','Training during internship')]]],
-[['IA et données','AI and data'],['Prompt engineering',L('Assistants IA générative','Generative AI assistants'),'MySQL','MongoDB']],
+[['IA et données','AI and data'],['Prompt engineering',L('Assistants IA générative','Generative AI assistants'),['Pandas · scikit-learn',L('Régression, classification, K-Means','Regression, classification, K-Means')],'MySQL','MongoDB']],
 [['Outils','Tools'],['Git / GitHub','VS Code','IntelliJ IDEA','DataGrip','Code::Blocks','Google Colab']]
 ];
 
