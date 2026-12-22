@@ -129,7 +129,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
         <div class="now"><dt><span lang="fr">Disponible</span><span lang="en">Available</span></dt><dd><span lang="fr">Stage dès fin mai 2027, alternance dès septembre 2027</span><span lang="en">Internship from late May 2027, work-study from September 2027</span></dd></div>
       </dl>
       <div class="nums" id="nums">
-        <div><b data-n="9" id="nP">9</b><span lang="fr">projets</span><span lang="en">projects</span></div>
+        <div><b data-n="8" id="nP">8</b><span lang="fr">projets</span><span lang="en">projects</span></div>
         <div><b data-n="3">3</b><span lang="fr">mois en entreprise</span><span lang="en">months in industry</span></div>
         <div><b data-n="4">4</b><span lang="fr">certifications</span><span lang="en">certificates</span></div>
       </div>
@@ -174,10 +174,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
         <li class="now"><time><span lang="fr">Mai 2027</span><span lang="en">May 2027</span></time><h4><span lang="fr">Prochaine étape : stage puis alternance</span><span lang="en">Next: internship, then work-study</span></h4><p><span lang="fr">Stage de 2 à 3 mois en informatique (développement, données, systèmes, réseaux ou IA), puis alternance à partir de septembre 2027 pour ma 3e année.</span><span lang="en">A 2 to 3-month internship in computer science (development, data, systems, networks or AI), then work-study from September 2027 for my third year.</span></p></li>
         <li><time><span lang="fr">Juin – sept. 2026 · 3 mois et 10 jours</span><span lang="en">Jun – Sep 2026 · 3 months and 10 days</span></time><h4><span lang="fr">Stagiaire ingénieur système</span><span lang="en">Systems engineer intern</span></h4><div class="org">Orange Business · Pessac · <span lang="fr">hybride</span><span lang="en">hybrid</span></div>
           <ul>
-            <li><span lang="fr">Participation au suivi d'exploitation d'un périmètre de paiement critique</span><span lang="en">Took part in operations monitoring on a critical payment scope</span></li>
-            <li><span lang="fr">Réalisation de commandes et d'interventions, encadré par mon tuteur</span><span lang="en">Ran commands and interventions, supervised by my tutor</span></li>
-            <li><span lang="fr">Traitement de tickets dans ServiceNow et OSM ; analyse des logs avec Grafana</span><span lang="en">Handled tickets in ServiceNow and OSM; log analysis with Grafana</span></li>
-            <li><span lang="fr">Suivi des mises en production, formation à Azure et HAProxy</span><span lang="en">Followed releases, training on Azure and HAProxy</span></li>
+            <li><span lang="fr">Support de niveau 2 sur un périmètre de paiement critique, encadré par mon tuteur</span><span lang="en">Level 2 support on a critical payment scope, supervised by my tutor</span></li>
+            <li><span lang="fr">Tickets d'incident et de changement dans ServiceNow et OSM, avec escalade au niveau 3 si besoin</span><span lang="en">Incident and change tickets in ServiceNow and OSM, escalated to level 3 when needed</span></li>
+            <li><span lang="fr">Supervision avec Grafana et Prometheus : tableaux de bord, analyse de logs, création et amélioration d'alertes</span><span lang="en">Monitoring with Grafana and Prometheus: dashboards, log analysis, creating and improving alerts</span></li>
+            <li><span lang="fr">Participation aux mises en production ; découverte d'OpenShift, de HAProxy et d'Azure</span><span lang="en">Took part in production releases; introduction to OpenShift, HAProxy and Azure</span></li>
           </ul></li>
         <li><time><span lang="fr">Nov. 2025 – mai 2026</span><span lang="en">Nov 2025 – May 2026</span></time><h4><span lang="fr">Bénévole</span><span lang="en">Volunteer</span></h4><div class="org">Linkee · <span lang="fr">programme PACT</span><span lang="en">PACT programme</span></div><p><span lang="fr">Distribution alimentaire auprès d'étudiants en situation de précarité, avec la première association d'aide alimentaire aux étudiants en France. Plus de 36 heures d'engagement.</span><span lang="en">Food distribution for students facing financial hardship, with France's leading student food-aid charity. Over 36 hours of volunteering.</span></p></li>
       </ol>
@@ -334,12 +334,6 @@ const P=[
  role:["Conception et développement complets.","Full design and development."],
  pts:[["Tableau de bord : une candidature passe en rouge après 10 jours sans réponse, délai réglable","Ajout, modification, suppression et filtres par statut et par contrat","Historique des relances, relié aux candidatures par une clé étrangère","Statistiques (entretiens, taux de réponse) et export CSV pour Excel","Requêtes préparées PDO et jeton CSRF sur les formulaires","Interface en français et en anglais"],["Dashboard: an application turns red after 10 days without a reply, with an adjustable delay","Add, edit, delete, and filter by status and contract type","Follow-up history, linked to applications by a foreign key","Statistics (interviews, response rate) and CSV export for Excel","PDO prepared statements and CSRF token on forms","French and English interface"]],
  links:[]},
-{id:'fifa',repo:'',cat:['ia','data'],year:'2026',ctx:['Projet d\'initiation en binôme · ECE','Introductory pair project · ECE'],title:L('Machine Learning sur FIFA 18','Machine learning on FIFA 18'),
- sum:["Analyse d'un jeu de données de près de 18 000 joueurs : estimer leur valeur marchande et repérer les grands espoirs.","Analysis of a dataset of nearly 18,000 players: estimating market value and spotting top prospects."],
- stack:'Python · Pandas · scikit-learn · Google Colab',
- role:["Projet d'initiation au Machine Learning, réalisé en binôme.","An introduction to machine learning, built as a pair."],
- pts:[["Nettoyage et préparation des données avec Pandas et des expressions régulières","Régression de la valeur marchande","Classification des « grands espoirs » : potentiel − note ≥ 10 points","Profondeur de l'arbre de décision choisie par validation croisée","Regroupement des profils de joueurs avec K-Means"],["Data cleaning and preparation with Pandas and regular expressions","Regression of market value","Classification of top prospects: potential − rating ≥ 10 points","Decision-tree depth chosen by cross-validation","Clustering of player profiles with K-Means"]],
- links:[]},
 {id:'cinema',repo:'sql-cinema',cat:['data'],year:'2026',ctx:['Projet fil rouge en binôme · ECE','Pair project · ECE'],title:L('Base de données d\'un cinéma','Cinema complex database'),
  sum:["Base MySQL complète pour gérer un complexe de cinéma : salles, places, films, séances, réservations et billets.","A complete MySQL database to run a cinema complex: rooms, seats, films, screenings, bookings and tickets."],
  stack:'MySQL 8 · SQL · '+L('MCD','data modelling'),
@@ -361,8 +355,8 @@ const P=[
 {id:'ryexplain',repo:'',cat:['ia','web'],year:'2026',ctx:['Hackathon ECE · équipe RY Labs','ECE hackathon · RY Labs team'],title:'RY Explain',
  sum:["Quand un système automatisé refuse un crédit ou bloque une commande, le revendeur ne sait pas pourquoi. RY Explain traduit ces décisions en explications claires.","When an automated system refuses credit or blocks an order, the reseller never learns why. RY Explain turns those decisions into clear explanations."],
  stack:'JavaScript · HTML · CSS · '+L('éthique de l\'IA','AI ethics'),
- role:["Idée et prototype créés en équipe lors de sprints de plus en plus courts.","Idea and prototype created as a team in shorter and shorter sprints."],
- pts:[["Cadre imposé : télécoms, fabricants et grossistes, éthique de l'IA","Prototype web avec un moteur d'explication en JavaScript","Présentation orale du projet"],["Imposed brief: telecoms, manufacturers and wholesalers, AI ethics","Web prototype with a JavaScript explanation engine","Oral presentation of the project"]],
+ role:["Projet créé en équipe de 3, avec 3 heures de préparation puis 12 minutes de pitch.","Built by a team of 3, with 3 hours of preparation followed by a 12-minute pitch."],
+ pts:[["Cadre imposé : télécoms, fabricants et grossistes, éthique de l'IA","Prototype web avec un moteur d'explication en JavaScript","Premier de cinq sprints de plus en plus courts : préparation de 3 heures à 10 minutes, pitch de 12 minutes à 1 minute","Autres idées présentées : TasteBridge AI (guide culinaire pour voyageurs), Legacy (apprendre à gérer un héritage), Sereva (bien-être digestif), Cap Start (formation au business plan)"],["Imposed brief: telecoms, manufacturers and wholesalers, AI ethics","Web prototype with a JavaScript explanation engine","First of five increasingly short sprints: preparation from 3 hours down to 10 minutes, pitch from 12 minutes down to 1 minute","Other ideas pitched: TasteBridge AI (food guide for travellers), Legacy (learning to manage an inheritance), Sereva (digestive wellbeing), Cap Start (business-plan training)"]],
  links:[]},
 {id:'potago',repo:'',cat:['ia'],year:'2026',ctx:['Cas pratique · formation AI Builder','Case study · AI Builder course'],title:L('Assistant support POTAGO','POTAGO support assistant'),
  sum:["Assistant IA de support client pour une marque de kits de potager livrés à domicile.","An AI customer-support assistant for a home-delivered garden kit brand."],
@@ -380,7 +374,7 @@ const P=[
 const CATS=[['all','Tous','All'],['ia','IA','AI'],['web','Web','Web'],['data','Données','Data'],['java','Java','Java'],['c','C','C']];
 const SK=[
 [['Langages','Languages'],['C','Java','PHP','SQL','JavaScript','HTML / CSS',['Python',L('Intermédiaire, en cours d\'apprentissage','Intermediate, still learning')]]],
-[['Systèmes et exploitation','Systems and operations'],['Linux','Grafana','ServiceNow',['Azure',L('Formation pendant le stage','Training during internship')],['HAProxy',L('Formation pendant le stage','Training during internship')]]],
+[['Systèmes et exploitation','Systems and operations'],['Linux','Grafana · Prometheus','ServiceNow',['OpenShift',L('Découverte en stage','Introduced during internship')],['Azure',L('Découverte en stage','Introduced during internship')],['HAProxy',L('Découverte en stage','Introduced during internship')]]],
 [['IA et données','AI and data'],['Prompt engineering',L('Assistants IA générative','Generative AI assistants'),'MySQL','MongoDB']],
 [['Outils','Tools'],['Git / GitHub','VS Code','IntelliJ IDEA','DataGrip','Code::Blocks','Google Colab']]
 ];
