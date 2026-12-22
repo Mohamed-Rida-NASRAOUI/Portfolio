@@ -26,3 +26,8 @@ Ouvrir `index.html` dans un navigateur, ou utiliser l'extension Live Server de V
 
 ## Contact
 nasraouimohamedrida@gmail.com · [LinkedIn](https://linkedin.com/in/mohamed-rida-nasraoui)
+
+## Dépôts des projets
+- [Base de données cinéma (MySQL)](https://github.com/Mohamed-Rida-NASRAOUI/sql-cinema)
+- [Gestion d'une banque (Java)](https://github.com/Mohamed-Rida-NASRAOUI/java-gestion-banque)
+- [Dictionnaire bilingue (C)](https://github.com/Mohamed-Rida-NASRAOUI/dictionnaire-c)
