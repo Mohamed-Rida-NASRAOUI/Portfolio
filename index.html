@@ -129,7 +129,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
         <div class="now"><dt><span lang="fr">Disponible</span><span lang="en">Available</span></dt><dd><span lang="fr">Stage dès fin mai 2027, alternance dès septembre 2027</span><span lang="en">Internship from late May 2027, work-study from September 2027</span></dd></div>
       </dl>
       <div class="nums" id="nums">
-        <div><b data-n="7" id="nP">7</b><span lang="fr">projets</span><span lang="en">projects</span></div>
+        <div><b data-n="8" id="nP">8</b><span lang="fr">projets</span><span lang="en">projects</span></div>
         <div><b data-n="3">3</b><span lang="fr">mois en entreprise</span><span lang="en">months in industry</span></div>
         <div><b data-n="3">3</b><span lang="fr">certifications</span><span lang="en">certificates</span></div>
       </div>
@@ -215,7 +215,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 @media(max-width:760px){.ph2{grid-template-columns:minmax(0,1fr)}.more{justify-self:start}.tech th{display:block;width:auto;padding-bottom:2px}.tech td{display:block;border-top:0;padding-top:0}.tech tr{display:block}}
 </style>
 <section class="sec in" id="projets">
-  <div class="sh"><h2><span lang="fr">Projets</span><span lang="en">Projects</span></h2><p><span lang="fr">Projets d'école et d'équipe. Ouvrez une fiche technique pour voir mon rôle et les détails.</span><span lang="en">School and team projects. Open a spec sheet to see my role and the details.</span></p></div>
+  <div class="sh"><h2><span lang="fr">Projets</span><span lang="en">Projects</span></h2><p><span lang="fr">Projets d'école, d'équipe et personnels. Ouvrez une fiche technique pour voir mon rôle et les détails.</span><span lang="en">School, team and personal projects. Open a spec sheet to see my role and the details.</span></p></div>
   <div class="filters" id="filters" role="group" aria-label="Filtres"></div>
   <div id="proj"></div>
 </section>
@@ -327,6 +327,12 @@ const P=[
  role:["Développeur base de données et authentification.","Database and authentication developer."],
  pts:[["Schéma de la base : tables users, offres et candidatures","Connexion PDO centralisée","Inscription avec mot de passe haché","Connexion et déconnexion par sessions, en-tête commun","Bonus livré : filtres et tri des offres"],["Database schema: users, offers and applications tables","Centralised PDO connection","Sign-up with hashed passwords","Session-based login and logout, shared header","Bonus shipped: offer filters and sorting"]],
  links:[['https://jobboard.great-site.net','Voir le site','Live site']]},
+{id:'jobtrack',repo:'JobTrack',cat:['web','data'],year:'2026',ctx:['Projet personnel','Personal project'],title:'JobTrack',
+ sum:["Application web locale pour suivre ses candidatures (stage, alternance, job étudiant) et savoir quand relancer.","A local web app to track job applications (internship, work-study, student job) and know when to follow up."],
+ stack:'PHP 8 · MySQL · PDO · JavaScript · HTML · CSS',
+ role:["Conception et développement complets.","Full design and development."],
+ pts:[["Tableau de bord : une candidature passe en rouge après 10 jours sans réponse, délai réglable","Ajout, modification, suppression et filtres par statut et par contrat","Historique des relances, relié aux candidatures par une clé étrangère","Statistiques (entretiens, taux de réponse) et export CSV pour Excel","Requêtes préparées PDO et jeton CSRF sur les formulaires","Interface en français et en anglais"],["Dashboard: an application turns red after 10 days without a reply, with an adjustable delay","Add, edit, delete, and filter by status and contract type","Follow-up history, linked to applications by a foreign key","Statistics (interviews, response rate) and CSV export for Excel","PDO prepared statements and CSRF token on forms","French and English interface"]],
+ links:[]},
 {id:'cinema',repo:'sql-cinema',cat:['data'],year:'2026',ctx:['Projet fil rouge en binôme · ECE','Pair project · ECE'],title:L('Base de données d\'un cinéma','Cinema complex database'),
  sum:["Base MySQL complète pour gérer un complexe de cinéma : salles, places, films, séances, réservations et billets.","A complete MySQL database to run a cinema complex: rooms, seats, films, screenings, bookings and tickets."],
  stack:'MySQL 8 · SQL · '+L('MCD','data modelling'),
