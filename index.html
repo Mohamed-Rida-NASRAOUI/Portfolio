@@ -200,6 +200,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .ph2 h3{font-size:clamp(22px,2.2vw,28px)}
 .ph2 p{margin:0}
 .st{font-size:14px;color:var(--mute);margin-top:8px}
+.shot{display:block;margin-top:16px;border:1px solid var(--line)}
+.shot img{display:block;width:100%;height:auto}
+.shot:hover{border-color:var(--accent)}
 .more{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:700;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
 .more b{display:inline-block;transition:transform .25s;font-size:18px;line-height:1}
 .more[aria-expanded=true]{background:var(--ink);color:var(--bg)}
@@ -326,12 +329,14 @@ const GH_USER='Mohamed-Rida-NASRAOUI'; // ← ton pseudo GitHub ici
 const gh=r=>GH_USER?`https://github.com/${GH_USER}${r?'/'+r:''}`:'https://github.com/';
 const P=[
 {id:'jobboard',repo:'jobboard',cat:['web','data'],year:'2026',ctx:['Projet de groupe · 3 personnes','Group project · team of 3'],title:'JobBoard',
+ shots:[['','jobboard.png',1600,955,"Page des offres de JobBoard, avec les filtres et le tri / JobBoard offers page, with filters and sorting"]],
  sum:["Site d'offres d'emploi en ligne : les candidats s'inscrivent, consultent les offres et postulent.","A live job board: candidates sign up, browse offers and apply."],
  stack:'PHP · MySQL · PDO · HTML · CSS',
  role:["Développeur base de données et authentification.","Database and authentication developer."],
  pts:[["Schéma de la base : tables users, offres et candidatures","Connexion PDO centralisée","Inscription avec mot de passe haché","Connexion et déconnexion par sessions, en-tête commun","Bonus livré : filtres et tri des offres"],["Database schema: users, offers and applications tables","Centralised PDO connection","Sign-up with hashed passwords","Session-based login and logout, shared header","Bonus shipped: offer filters and sorting"]],
  links:[['https://jobboard.great-site.net','Voir le site','Live site']]},
 {id:'jobtrack',repo:'JobTrack',cat:['web','data'],year:'2026',ctx:['Projet personnel','Personal project'],title:'JobTrack',
+ shots:[['fr','jobtrack-fr.png',1650,720,"Tableau de bord de JobTrack : trois candidatures à relancer"],['en','jobtrack-en.png',1650,720,"JobTrack dashboard: three applications to follow up"]],
  sum:["Application web locale pour suivre ses candidatures (stage, alternance, job étudiant) et savoir quand relancer.","A local web app to track job applications (internship, work-study, student job) and know when to follow up."],
  stack:'PHP 8 · MySQL · PDO · JavaScript · HTML · CSS',
  role:["Conception et développement complets.","Full design and development."],
@@ -388,7 +393,7 @@ $('#ghProfile').href=gh('');$('#nP').dataset.n=P.length;$('#nP').textContent=P.l
 let cat=store.get('rida-cat')||'all';if(!CATS.some(c=>c[0]===cat))cat='all';
 const row=p=>`<article class="pj" id="p-${p.id}"><div class="ph2">
 <div><h3>${p.title}</h3><div class="meta">${p.year} · ${tr(p.ctx)}</div></div>
-<div><p>${tr(p.sum)}</p><div class="st">${p.stack}</div></div>
+<div><p>${tr(p.sum)}</p><div class="st">${p.stack}</div>${(p.shots||[]).map(([l,f,w,h,a])=>`<a class="shot"${l?` lang="${l}"`:''} href="assets/images/${f}" target="_blank" rel="noopener"><img src="assets/images/${f}" width="${w}" height="${h}" alt="${a}" loading="lazy"></a>`).join('')}</div>
 <button class="more" aria-expanded="false" aria-controls="t-${p.id}">${L('Fiche technique','Spec sheet')} <b>+</b></button></div>
 <div class="tech" id="t-${p.id}"><table><tbody>
 <tr><th>${L('Mon rôle','My role')}</th><td>${tr(p.role)}</td></tr>

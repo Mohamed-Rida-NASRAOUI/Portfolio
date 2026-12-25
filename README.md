@@ -17,7 +17,7 @@ HTML5 · CSS3 · JavaScript natif · GitHub Pages. Un seul fichier `index.html`,
 
 ## Structure
 - `index.html` : contenu, styles et scripts
-- `assets/images/` : photo
+- `assets/images/` : photo et captures des projets
 - `assets/cv/` : CV en PDF
 - `assets/certifs/` : attestations de certification
 
